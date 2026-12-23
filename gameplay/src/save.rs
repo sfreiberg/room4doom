@@ -899,8 +899,12 @@ fn load_players(
             *f = r.read_i32()?;
         }
 
-        p.pendingweapon = WeaponType::try_from(r.read_u8()?)
-            .map_err(|v| SaveError::InvalidEnum("WeaponType", v as u32))?;
+        // Usually there's no change pending, which isn't a weapon `try_from` knows
+        p.pendingweapon = match r.read_u8()? {
+            w if w == WeaponType::NoChange as u8 => WeaponType::NoChange,
+            w => WeaponType::try_from(w)
+                .map_err(|v| SaveError::InvalidEnum("WeaponType", v as u32))?,
+        };
         p.refire = r.read_i32()?;
         p.total_kills = r.read_i32()?;
         p.items_collected = r.read_i32()?;
@@ -1256,6 +1260,7 @@ mod tests {
     use crate::MapObjKind;
     use crate::env::activate::activate_line;
     use crate::test_support::{TestLevel, rng_guard};
+    use game_config::WeaponType;
     use level::MapPtr;
     use level::special_encode::Activation;
 
@@ -1308,5 +1313,32 @@ mod tests {
             want,
             "reloaded lift must reach the same height as the uninterrupted one"
         );
+    }
+
+    /// Most saves are made with no weapon change pending. `NoChange` isn't a
+    /// weapon `WeaponType::try_from` accepts, so it has to be read separately.
+    #[test]
+    fn player_without_pending_weapon_survives_reload() {
+        let _g = rng_guard();
+
+        let mut saved = TestLevel::load("E1M1");
+        let (_, players, _) = saved.parts_mut();
+        players[0].pendingweapon = WeaponType::NoChange;
+        // Read after the pending weapon, so a load that stops there loses it
+        players[0].total_kills = 7;
+        let bytes = save_game_to_bytes(
+            saved.level(),
+            saved.players(),
+            saved.players_in_game(),
+            0,
+            "test",
+        );
+
+        let mut reloaded = TestLevel::load("E1M1");
+        let (level, players, in_game) = reloaded.parts_mut();
+        load_game_from_bytes(&bytes, level, players, in_game).expect("save round-trips");
+
+        assert_eq!(players[0].pendingweapon, WeaponType::NoChange);
+        assert_eq!(players[0].total_kills, 7);
     }
 }
