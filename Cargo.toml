@@ -96,8 +96,7 @@ wgpu = { version = "31", default-features = false, features = [
 ] }
 pollster = "0.4"
 bytemuck = "1"
-softbuffer = { git = "https://github.com/flukejones/softbuffer", branch = "madsmtm/iosurface" }
-#softbuffer = { git = "https://github.com/flukejones/softbuffer", branch = "iosurface-vsync" }
+softbuffer = { git = "https://github.com/rust-windowing/softbuffer", rev = "9a7c9caf4ac29a8ae361d68c9a5babb97e36dc70" }
 coarse-prof = "0.2"
 glam = "0.32"
 sdl2 = { version = "0.38", features = [
