@@ -185,9 +185,16 @@ impl LevelState {
         self.active_movers.push(mover);
     }
 
-    /// Clear active movers list. Used by save/load.
-    pub fn clear_active_movers(&mut self) {
+    /// Remove every thinker, and everything in the level that points to one.
+    pub(crate) fn clear_thinkers(&mut self) {
+        for sector in self.level_data.sectors.iter_mut() {
+            sector.thinglist = None;
+            sector.specialdata = None;
+            sector.sound_target = None;
+        }
+        self.blocklinks.fill(None);
         self.active_movers.clear();
+        self.thinkers.clear();
     }
 
     /// Drop a finished mover from the stasis list and mark its thinker for

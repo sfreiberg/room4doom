@@ -1215,8 +1215,8 @@ fn header_to_public(h: &SaveHeader) -> SaveGameHeader {
     }
 }
 
-/// Apply saved state to an already-loaded level. The level must have been
-/// loaded with the correct map, and then had its thinkers cleared.
+/// Apply saved state to an already-loaded level, replacing the things in it.
+/// The level must have been loaded with the correct map.
 pub fn load_game_from_bytes(
     data: &[u8],
     level: &mut LevelState,
@@ -1225,6 +1225,8 @@ pub fn load_game_from_bytes(
 ) -> Result<SaveGameHeader, SaveError> {
     let mut r = SaveReader::new(data);
     let h = read_header(&mut r)?;
+
+    level.clear_thinkers();
 
     // Restore world geometry state
     load_world(&mut r, &mut level.level_data)?;
@@ -1340,5 +1342,43 @@ mod tests {
 
         assert_eq!(players[0].pendingweapon, WeaponType::NoChange);
         assert_eq!(players[0].total_kills, 7);
+    }
+
+    /// Loading replaces a level's things with the saved ones. A blockmap chain
+    /// that kept an old thing would point into a reused slot, and could loop,
+    /// which hangs the game the next time something walks it.
+    #[test]
+    fn loading_over_spawned_things_replaces_the_blockmap_chains() {
+        let _g = rng_guard();
+
+        let mut level = TestLevel::load("E1M1");
+        level.spawn_player(1056, -3616);
+        for _ in 0..3 {
+            level.spawn(1056, -3616, MapObjKind::MT_POSSESSED);
+        }
+        let bytes = save_game_to_bytes(
+            level.level(),
+            level.players(),
+            level.players_in_game(),
+            0,
+            "test",
+        );
+        // Spawned after the save, so gone once it's loaded
+        level.spawn(1056, -3616, MapObjKind::MT_POSSESSED);
+
+        let (level, players, in_game) = level.parts_mut();
+        load_game_from_bytes(&bytes, level, players, in_game).expect("save round-trips");
+
+        let mut things = 0;
+        for head in &level.blocklinks {
+            let mut link = *head;
+            while let Some(thing) = link {
+                things += 1;
+                assert!(things <= 4, "a chain has old things in it, or loops");
+                // SAFETY: Slots stay allocated for the level's lifetime.
+                link = unsafe { (*thing).b_next };
+            }
+        }
+        assert_eq!(things, 4);
     }
 }

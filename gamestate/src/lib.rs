@@ -670,17 +670,6 @@ impl Game {
 
         // Now apply saved state on top
         if let Some(ref mut level) = self.level {
-            // Clear all thinkers spawned by do_load_level
-            level.thinkers.clear();
-            // Clear sector thinglists and specialdata
-            for sector in level.level_data.sectors.iter_mut() {
-                sector.thinglist = None;
-                sector.specialdata = None;
-                sector.sound_target = None;
-            }
-            // Clear active platforms
-            level.clear_active_movers();
-
             // Apply saved state
             match save::load_game_from_bytes(
                 &data,
