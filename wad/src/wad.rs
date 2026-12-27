@@ -268,6 +268,7 @@ impl WadData {
     }
 
     /// A WAD already in memory, where there's no filesystem to read one from.
+    /// Panics if `data` isn't a complete WAD.
     pub fn from_bytes(name: impl Into<PathBuf>, data: Vec<u8>) -> Self {
         let mut wad = Self {
             lumps: Vec::new(),
