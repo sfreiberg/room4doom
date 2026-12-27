@@ -267,6 +267,16 @@ impl WadData {
         Ok(wad)
     }
 
+    /// A WAD already in memory, where there's no filesystem to read one from.
+    pub fn from_bytes(name: impl Into<PathBuf>, data: Vec<u8>) -> Self {
+        let mut wad = Self {
+            lumps: Vec::new(),
+            file_path: name.into(),
+        };
+        wad.cache_lumps(&data.into());
+        wad
+    }
+
     /// One lump list over `wads` in order, so later lumps override earlier ones; named after the first.
     pub fn merge(wads: &[Self]) -> Option<Self> {
         let (first, rest) = wads.split_first()?;
