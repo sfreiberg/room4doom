@@ -22,7 +22,8 @@ impl<P: PixelFmt> WebBackend<P> {
         }
     }
 
-    /// The last presented frame, tightly packed.
+    /// The last presented frame, tightly packed. A `u32` pixel is `0xAARRGGBB`,
+    /// which is B, G, R, A in memory: a canvas needs red and blue swapped.
     pub fn pixels(&self) -> &[P] {
         &self.frame
     }
