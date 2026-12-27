@@ -191,7 +191,7 @@ impl Drop for Game {
                     warn!("Sound thread panicked during shutdown: {e:?}");
                 }
             }
-            None => warn!("Sound thread already gone at shutdown"),
+            None => return, // The embedder plays the sounds itself
         }
         sleep(SHUTDOWN_DRAIN_DELAY);
     }
@@ -295,12 +295,12 @@ impl Game {
     ///
     /// Use `prepare_wad()` first to validate options and load PWADs, then
     /// set up the sound backend in `main()`, and pass the resulting channel
-    /// and thread handle here.
+    /// and thread handle here, or `None` to play the sounds without a thread.
     pub fn new(
         options: GameOptions,
         wad: WadData,
         snd_tx: SndServerTx,
-        snd_thread: JoinHandle<()>,
+        snd_thread: Option<JoinHandle<()>>,
         initial_config: [i32; ConfigKey::KeyCount as usize],
     ) -> Self {
         let wad_name = wad.wad_name().to_lowercase();
@@ -381,7 +381,7 @@ impl Game {
             save_description: String::new(),
             options,
             sound_cmd: snd_tx,
-            snd_thread: Some(snd_thread),
+            snd_thread,
             umapinfo,
         }
     }
