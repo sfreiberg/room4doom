@@ -271,6 +271,10 @@ impl LevelState {
         unsafe {
             self.thinkers = ThinkerAlloc::new(self.level_data.things().len() * 2 + 256);
         }
+        // Whoever last hurt a player went with the old level
+        for player in self.players_mut() {
+            player.attacker = None;
+        }
     }
 
     pub(super) const fn do_exit_level(&mut self) {
