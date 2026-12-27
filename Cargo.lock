@@ -1609,6 +1609,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "game-loop"
+version = "1.0.0"
+dependencies = [
+ "game-config",
+ "gameplay",
+ "gamestate",
+ "gamestate-traits",
+ "input",
+ "log",
+ "math",
+ "pic-data",
+ "render-backend",
+ "render-common",
+ "sound-common",
+ "ui-draw",
+ "wad",
+]
+
+[[package]]
 name = "gameplay"
 version = "1.0.0"
 dependencies = [
@@ -4077,6 +4096,7 @@ dependencies = [
  "coarse-prof",
  "doom-ui",
  "game-config",
+ "game-loop",
  "gameplay",
  "gamestate",
  "gamestate-traits",
@@ -4094,7 +4114,6 @@ dependencies = [
  "software3d",
  "sound-common",
  "sound-rodio",
- "ui-draw",
  "vr",
  "wad",
  "winit 0.30.13 (registry+https://github.com/rust-lang/crates.io-index)",

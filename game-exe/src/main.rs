@@ -1,9 +1,7 @@
 #![cfg_attr(doc, doc = include_str!("../../README.md"))]
 
-mod cheats;
 mod cli;
 mod config;
-mod d_main;
 #[cfg(feature = "display-sdl2")]
 mod loop_sdl2;
 #[cfg(all(
@@ -47,7 +45,7 @@ use crate::config::UserConfig;
     any(feature = "display-softbuffer", feature = "display-wgpu"),
     not(feature = "display-sdl2")
 ))]
-use crate::d_main::run_game_tic;
+use game_loop::d_main::run_game_tic;
 #[cfg(feature = "display-sdl2")]
 use log::info;
 use log::warn;

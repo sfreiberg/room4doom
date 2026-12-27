@@ -3,6 +3,7 @@ members = [
   "tools/test-utils",
   "wad",
   "game-exe",
+  "game-loop",
   "gameplay",
   "gamestate",
   "gamestate-traits",
@@ -57,6 +58,7 @@ math = { path = "./math" }
 game-config = { path = "./game-config" }
 gameplay = { path = "./gameplay" }
 pic-data = { path = "./pic-data" }
+game-loop = { path = "./game-loop" }
 gamestate = { path = "./gamestate" }
 gamestate-traits = { path = "./gamestate-traits" }
 doom-ui = { path = "./game-ui" }

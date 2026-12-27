@@ -20,11 +20,11 @@ use render_common::{
 };
 use vr::{ControllerState, HandJoints, Pose};
 
-use crate::cheats::Cheats;
 use crate::config::{
     DashDistance, Locomotion, PanelConfig, UserConfig, VrConfig, WarpActivation, WarpStyle,
 };
-use crate::d_main::input_responder;
+use game_loop::cheats::Cheats;
+use game_loop::d_main::input_responder;
 
 /// Panel distances are config'd in whole centimetres; the display wants metres.
 const CM_PER_METRE: f32 = 100.0;

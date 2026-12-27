@@ -1,0 +1,28 @@
+[package]
+name = "game-loop"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+wgpu3d = ["render-backend/wgpu3d"]
+
+[dependencies]
+game-config.workspace = true
+gameplay.workspace = true
+gamestate.workspace = true
+gamestate-traits.workspace = true
+input.workspace = true
+log.workspace = true
+math.workspace = true
+pic-data.workspace = true
+render-backend.workspace = true
+render-common.workspace = true
+sound-common.workspace = true
+ui-draw.workspace = true
+wad.workspace = true
+
+[lints]
+workspace = true

@@ -6,6 +6,7 @@ mod music;
 pub use music::*;
 pub mod info;
 pub use info::{SFX_INFO_BASE, SfxInfoBase};
+pub mod mixer;
 pub mod mus2midi;
 pub use mus2midi::read_mus_to_midi;
 pub mod spatial;

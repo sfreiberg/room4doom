@@ -11,6 +11,7 @@ use std::time::Duration;
 use log::{debug, info, warn};
 use opl2_emulator::OplPlayerState;
 use rodio::{DeviceSinkBuilder, MixerDeviceSink};
+use sound_common::mixer::{BUFFER_SAMPLES, ChannelState, SfxMixer};
 use sound_common::{
     MAX_DIST, MIXER_CHANNELS, MusicType, SAMPLE_RATE, SFX_INFO_BASE, SfxName, SndServerRx,
     SndServerTx, SoundAction, SoundObject, dist_from_points, listener_to_source_angle_deg,
@@ -23,9 +24,6 @@ const TIC_POLL_TIMEOUT: Duration = Duration::from_micros(500);
 
 #[macro_use]
 mod source_format;
-
-mod mixer;
-use mixer::{BUFFER_SAMPLES, ChannelState, SfxMixer};
 
 mod opl_source;
 use opl_source::OplSource;

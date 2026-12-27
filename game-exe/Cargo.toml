@@ -25,7 +25,7 @@ software3d = [
     "dep:software3d",
     "cpu-render",
 ]
-wgpu3d = ["render-backend/wgpu3d", "doom-ui/wgpu3d", "gameplay/wgpu3d", "display-wgpu"]
+wgpu3d = ["render-backend/wgpu3d", "game-loop/wgpu3d", "doom-ui/wgpu3d", "gameplay/wgpu3d", "display-wgpu"]
 wgpu3dbsp = ["wgpu3d", "render-backend/wgpu3dbsp", "doom-ui/wgpu3dbsp", "gameplay/wgpu3dbsp"]
 # Stereo output to an OpenXR runtime; `--vr` then selects it at runtime.
 vr = ["wgpu3d", "render-backend/vr", "doom-ui/vr", "dep:vr"]
@@ -46,6 +46,7 @@ mimalloc = "0.1.43"
 
 argh.workspace = true
 game-config.workspace = true
+game-loop.workspace = true
 input.workspace = true
 doom-ui.workspace = true
 gameplay.workspace = true
@@ -55,8 +56,6 @@ gamestate.workspace = true
 math.workspace = true
 gamestate-traits.workspace = true
 log.workspace = true
-
-ui-draw.workspace = true
 
 sound-common.workspace = true
 sound-rodio.workspace = true

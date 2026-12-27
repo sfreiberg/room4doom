@@ -36,6 +36,12 @@ pub struct Cheats {
     pub mypos: Cheat,
 }
 
+impl Default for Cheats {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Cheats {
     pub const fn new() -> Self {
         Self {

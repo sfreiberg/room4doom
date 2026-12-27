@@ -30,4 +30,4 @@ jobs:
         run: >
           cargo check --locked --target wasm32-wasip1 --no-default-features
           --features render-backend/display-web,render-backend/software25d
-          -p render-backend -p gamestate -p doom-ui
+          -p game-loop -p render-backend -p gamestate -p doom-ui
