@@ -172,6 +172,7 @@ I use and develop on Linux exclusively so although I once did a Windows build I 
 
 - Default build: `cargo build` (the `hardware` feature set: `display-wgpu` display + rodio audio)
 - SDL2 display path (Linux KMS/DRM friendly): `cargo build --no-default-features --features "display-sdl2,trig_lut"` — needs SDL2 dev packages installed.
+- Web: `render-backend` with `--no-default-features --features display-web,software25d` builds for `wasm32-wasip1`. It has no window: the page around it reads each finished frame, plays the sounds and sends the input.
 
 Audio uses rodio (cpal-backed), so no extra audio dev packages are required for the default build. On Linux, cpal will use ALSA / PulseAudio / PipeWire as the system provides.
 
