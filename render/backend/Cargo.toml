@@ -15,6 +15,8 @@ wgpu3d = ["display-wgpu", "dep:wgpu3d"]
 wgpu3dbsp = ["wgpu3d", "dep:wgpu3dbsp"]
 display-sdl2 = ["dep:sdl2"]
 display-softbuffer = ["dep:softbuffer", "dep:winit"]
+# No window or dependencies: the embedder reads the finished frame
+display-web = []
 display-wgpu = ["dep:wgpu", "dep:pollster", "dep:winit"]
 # Stereo presentation to an OpenXR runtime. Reuses the whole wgpu present
 # path; only the device source and the final target differ.

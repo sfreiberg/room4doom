@@ -9,7 +9,7 @@
 
 use std::sync::Arc;
 
-use sound_common::MIXER_CHANNELS;
+use crate::MIXER_CHANNELS;
 
 /// Number of stereo frames mixed per block. 512 frames at 44.1 kHz is
 /// ~11.6 ms — below human action-to-sound perception threshold and
@@ -63,6 +63,12 @@ pub struct SfxMixer {
     /// Preallocated interleaved stereo scratch (`2 * BUFFER_FRAMES`).
     /// Refilled in place by `mix_block`; never reallocated.
     buffer: Vec<f32>,
+}
+
+impl Default for SfxMixer {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl SfxMixer {

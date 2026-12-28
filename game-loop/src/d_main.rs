@@ -41,7 +41,6 @@ use std::sync::Arc;
 use ui_draw::{UiCanvas, draw_text_line, measure_text_line};
 use wad::types::{BLACK, WadPalette, WadPatch};
 
-use crate::CLIOptions;
 use crate::cheats::Cheats;
 
 /// Build a render view from the current player state.
@@ -124,19 +123,18 @@ fn build_screen_effects(player: &Player, bleed_enabled: bool) -> ScreenEffects {
     }
 }
 
-/// Load voxel models from the CLI-specified directory (if any) and attach
-/// them to the render target.
+/// Load voxel models from a directory or PK3, if one is given.
 #[expect(
     clippy::cast_possible_truncation,
     reason = "screen, input and game-state values deliberately retain their established numeric widths and rounding"
 )]
-pub(crate) fn load_voxels(
-    options: &CLIOptions,
+pub fn load_voxels(
+    voxel_path: Option<&str>,
     wad: &wad::WadData,
     game_mode: game_config::GameMode,
     pwad_overrides: &std::collections::HashSet<String>,
 ) -> Option<Arc<pic_data::VoxelManager>> {
-    let voxel_path = options.voxels.as_ref()?;
+    let voxel_path = voxel_path?;
     let path = Path::new(voxel_path);
     let doom_palette: Vec<u8> = wad
         .lump_iter::<WadPalette>("PLAYPAL")
@@ -183,7 +181,7 @@ pub(crate) fn load_voxels(
 }
 
 /// Handle key-down for menu/cheat consumption. Returns true if consumed.
-pub(crate) fn input_responder(
+pub fn input_responder(
     sc: KeyCode,
     game: &mut Game,
     menu: &mut impl SubsystemTrait,
@@ -229,7 +227,7 @@ pub(crate) fn input_responder(
 
 /// Advance game state by one tic: demo advance, menu tick, game tick,
 /// and build the tic command from current input. Returns whether the menu shows.
-pub(crate) fn run_game_tic(
+pub fn run_game_tic(
     game: &mut Game,
     input: &mut InputState,
     menu: &mut impl SubsystemTrait,
@@ -277,7 +275,7 @@ fn set_look_aim(game: &mut Game) {
 }
 
 /// Update the sound listener position from the console player.
-pub(crate) fn update_sound(game: &Game) {
+pub fn update_sound(game: &Game) {
     if let Some(mobj) = game.players[game.consoleplayer].mobj() {
         let uid = ptr::from_ref(mobj) as usize;
         if let Err(e) = game.sound_cmd.send(SoundAction::UpdateListener {
@@ -299,13 +297,14 @@ fn page_drawer(game: &Game, draw_buf: &mut impl DrawBuffer) {
     UiCanvas::new(draw_buf, palette, viewport).patch(&game.page.cache, [0.0, 0.0]);
 }
 
-/// D_Display — drive one frame's rendering, and only that. One entry for every
-/// renderer: the CPU software renderers write final pixels into the shared frame
+/// D_Display — drive one frame's rendering, and only that.
+///
+/// One entry for every renderer: the CPU software renderers write final pixels into the shared frame
 /// and melt the previous frame for screen wipes; the GPU renderer records the
 /// scene into a texture, draws UI into the same shared frame, and composites +
 /// melts in shaders. The render kind is hidden behind [`RenderStack`]'s uniform
 /// API. `fps` is drawn top-right when non-empty.
-pub(crate) fn d_display<P: PixelFmt>(
+pub fn d_display<P: PixelFmt>(
     screen: &mut RenderStack<P>,
     menu: &mut impl SubsystemTrait,
     machines: &mut GameSubsystem<

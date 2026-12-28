@@ -1609,6 +1609,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "game-loop"
+version = "1.0.0"
+dependencies = [
+ "game-config",
+ "gameplay",
+ "gamestate",
+ "gamestate-traits",
+ "input",
+ "log",
+ "math",
+ "pic-data",
+ "render-backend",
+ "render-common",
+ "sound-common",
+ "ui-draw",
+ "wad",
+]
+
+[[package]]
 name = "gameplay"
 version = "1.0.0"
 dependencies = [
@@ -3106,6 +3125,7 @@ checksum = "e022c9d066895efa1345f8e33e584b9f958da2fd4cd116792e15e07e4720a807"
 dependencies = [
  "bitflags 2.13.2",
  "dispatch2",
+ "libc",
  "objc2 0.6.5",
  "objc2-core-foundation",
  "objc2-io-surface",
@@ -3219,7 +3239,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "180788110936d59bab6bd83b6060ffdfffb3b922ba1396b312ae795e1de9d81d"
 dependencies = [
  "bitflags 2.13.2",
- "libc",
  "objc2 0.6.5",
  "objc2-core-foundation",
 ]
@@ -3934,15 +3953,6 @@ dependencies = [
 
 [[package]]
 name = "redox_syscall"
-version = "0.7.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4666a1a60d8412eab19d94f6d13dcc9cea0a5ef4fdf6a5db306537413c661b1b"
-dependencies = [
- "bitflags 2.13.2",
-]
-
-[[package]]
-name = "redox_syscall"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "580c875845b41ecb1564ad1ae4703044cef774145e3d7a94dc2b3fa7c97868fd"
@@ -4003,7 +4013,7 @@ dependencies = [
  "pollster",
  "render-common",
  "sdl2",
- "softbuffer 0.4.8 (git+https://github.com/flukejones/softbuffer?branch=madsmtm%2Fiosurface)",
+ "softbuffer 0.4.8 (git+https://github.com/rust-windowing/softbuffer?rev=9a7c9caf4ac29a8ae361d68c9a5babb97e36dc70)",
  "software25d",
  "software3d",
  "test-utils",
@@ -4086,6 +4096,7 @@ dependencies = [
  "coarse-prof",
  "doom-ui",
  "game-config",
+ "game-loop",
  "gameplay",
  "gamestate",
  "gamestate-traits",
@@ -4103,7 +4114,6 @@ dependencies = [
  "software3d",
  "sound-common",
  "sound-rodio",
- "ui-draw",
  "vr",
  "wad",
  "winit 0.30.13 (registry+https://github.com/rust-lang/crates.io-index)",
@@ -4533,22 +4543,21 @@ dependencies = [
 [[package]]
 name = "softbuffer"
 version = "0.4.8"
-source = "git+https://github.com/flukejones/softbuffer?branch=madsmtm%2Fiosurface#9f0e97e861d3607e6c524ee5f7586055593601ca"
+source = "git+https://github.com/rust-windowing/softbuffer?rev=9a7c9caf4ac29a8ae361d68c9a5babb97e36dc70#9a7c9caf4ac29a8ae361d68c9a5babb97e36dc70"
 dependencies = [
  "as-raw-xcb-connection",
  "fastrand",
  "js-sys",
  "libc",
+ "libredox",
  "memmap2",
  "ndk",
  "objc2 0.6.5",
  "objc2-core-foundation",
  "objc2-core-graphics",
  "objc2-foundation 0.3.2",
- "objc2-io-surface",
  "objc2-quartz-core 0.3.2",
  "raw-window-handle",
- "redox_syscall 0.7.5",
  "rustix 1.1.6",
  "tiny-xlib",
  "tracing",

@@ -46,6 +46,14 @@ pub type ActiveBackend<P> = crate::wgpu_backend::WgpuBackend<P>;
 ))]
 pub type ActiveBackend<P> = crate::softbuffer_backend::SoftbufferBackend<P>;
 
+#[cfg(all(
+    feature = "display-web",
+    not(feature = "display-softbuffer"),
+    not(feature = "display-wgpu"),
+    not(feature = "display-sdl2")
+))]
+pub type ActiveBackend<P> = crate::web_backend::WebBackend<P>;
+
 /// The two renderer kinds a backend may host.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RenderKind {
@@ -194,6 +202,17 @@ impl Default for ScreenEffects {
 ))]
 pub fn new_softbuffer<P: PixelFmt>(window: Arc<winit::window::Window>) -> ActiveBackend<P> {
     crate::softbuffer_backend::SoftbufferBackend::new(window)
+}
+
+/// Web backend for a display of the given size.
+#[cfg(all(
+    feature = "display-web",
+    not(feature = "display-softbuffer"),
+    not(feature = "display-wgpu"),
+    not(feature = "display-sdl2")
+))]
+pub fn new_web<P: PixelFmt>(display: (u32, u32)) -> ActiveBackend<P> {
+    crate::web_backend::WebBackend::new(display)
 }
 
 /// wgpu backend from a winit window. Empty `post` = nearest-neighbour stretch.

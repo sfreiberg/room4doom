@@ -1,0 +1,33 @@
+name: web-build
+
+# The desktop build doesn't compile the web display, so this checks that the
+# engine still builds for a browser.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Prepare patched dependencies
+        run: sh tools/setup-vendor.sh
+
+      - name: Check the engine for the web
+        run: >
+          cargo check --locked --target wasm32-wasip1 --no-default-features
+          --features render-backend/display-web,render-backend/software25d
+          -p game-loop -p render-backend -p gamestate -p doom-ui

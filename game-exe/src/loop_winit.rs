@@ -35,10 +35,10 @@ use winit::keyboard::PhysicalKey;
 use winit::window::{Window, WindowId};
 
 use crate::CLIOptions;
-use crate::cheats::Cheats;
-use crate::d_main::d_display;
-use crate::d_main::{input_responder, load_voxels, run_game_tic, update_sound};
 use crate::timestep::TimeStep;
+use game_loop::cheats::Cheats;
+use game_loop::d_main::d_display;
+use game_loop::d_main::{input_responder, load_voxels, run_game_tic, update_sound};
 
 /// Create the appropriate render surface for the active feature.
 #[cfg(feature = "display-wgpu")]
@@ -142,7 +142,7 @@ impl DoomApp {
             finale: Finale::new(&game.wad_data),
         };
         let voxel_manager = load_voxels(
-            &options,
+            options.voxels.as_deref(),
             &game.wad_data,
             game.game_type.mode,
             game.pic_data.pwad_sprite_overrides(),
@@ -558,7 +558,7 @@ impl ApplicationHandler for DoomApp {
                         if self.user_config.voxels {
                             if self.voxel_manager.is_none() {
                                 self.voxel_manager = load_voxels(
-                                    &self.options,
+                                    self.options.voxels.as_deref(),
                                     &self.game.wad_data,
                                     self.game.game_type.mode,
                                     self.game.pic_data.pwad_sprite_overrides(),

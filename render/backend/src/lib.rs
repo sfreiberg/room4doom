@@ -88,6 +88,13 @@ pub use backend::new_sdl2_software;
 pub use backend::new_softbuffer;
 #[cfg(all(feature = "vr", not(feature = "display-sdl2")))]
 pub use backend::new_vr;
+#[cfg(all(
+    feature = "display-web",
+    not(feature = "display-softbuffer"),
+    not(feature = "display-wgpu"),
+    not(feature = "display-sdl2")
+))]
+pub use backend::new_web;
 #[cfg(all(feature = "display-wgpu", not(feature = "display-sdl2")))]
 pub use backend::new_wgpu;
 pub use backend::{ActiveBackend, RenderKind};
@@ -106,6 +113,8 @@ pub use renderer::WorldRenderer;
 mod sdl2_backend;
 #[cfg(feature = "display-softbuffer")]
 mod softbuffer_backend;
+#[cfg(feature = "display-web")]
+mod web_backend;
 #[cfg(feature = "display-wgpu")]
 mod wgpu_backend;
 #[cfg(feature = "display-wgpu")]
@@ -276,6 +285,15 @@ impl<P: PixelFmt> RenderStack<P> {
             backend.render_aspect(),
             stereo,
         )
+    }
+
+    /// The display backend, for embedders that read the frame from it.
+    pub fn backend(&self) -> &ActiveBackend<P> {
+        &self.backend
+    }
+
+    pub fn backend_mut(&mut self) -> &mut ActiveBackend<P> {
+        &mut self.backend
     }
 
     /// The active renderer kind.

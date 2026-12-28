@@ -1,9 +1,7 @@
 #![cfg_attr(doc, doc = include_str!("../../README.md"))]
 
-mod cheats;
 mod cli;
 mod config;
-mod d_main;
 #[cfg(feature = "display-sdl2")]
 mod loop_sdl2;
 #[cfg(all(
@@ -47,7 +45,7 @@ use crate::config::UserConfig;
     any(feature = "display-softbuffer", feature = "display-wgpu"),
     not(feature = "display-sdl2")
 ))]
-use crate::d_main::run_game_tic;
+use game_loop::d_main::run_game_tic;
 #[cfg(feature = "display-sdl2")]
 use log::info;
 use log::warn;
@@ -146,7 +144,7 @@ where
         game_options,
         wad,
         snd_tx,
-        snd_thread,
+        Some(snd_thread),
         user_config.to_config_array(),
     );
     game.pic_data.set_crt_gamma(user_config.crt_gamma);
@@ -171,13 +169,12 @@ fn run_winit(
 ) -> Result<(), Box<dyn Error>> {
     let (snd_tx, snd_thread) = init_sound_no_sdl(&wad, user_config);
     let input_state = input::InputState::new((&user_config.input).into());
-    let event_loop = EventLoop::new().expect("failed to create winit event loop");
 
     let mut game = Game::new(
         game_options,
         wad,
         snd_tx,
-        snd_thread,
+        Some(snd_thread),
         user_config.to_config_array(),
     );
     game.pic_data.set_crt_gamma(user_config.crt_gamma);
@@ -193,6 +190,8 @@ fn run_winit(
         return Ok(());
     }
 
+    // After headless mode, which has to work without a display
+    let event_loop = EventLoop::new().expect("failed to create winit event loop");
     let mut app = DoomApp::new(game, input_state, options, user_config.clone());
     event_loop.run_app(&mut app)?;
     Ok(())

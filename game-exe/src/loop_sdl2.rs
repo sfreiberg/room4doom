@@ -12,12 +12,12 @@ use sdl2::VideoSubsystem;
 use sdl2::video::FullscreenType;
 
 use crate::CLIOptions;
-use crate::cheats::Cheats;
 #[cfg(feature = "wgpu3d")]
 use crate::config::PostEffect as CfgPostEffect;
 use crate::config::{UserConfig, WindowMode};
-use crate::d_main::{d_display, input_responder, load_voxels, run_game_tic, update_sound};
 use crate::timestep::TimeStep;
+use game_loop::cheats::Cheats;
+use game_loop::d_main::{d_display, input_responder, load_voxels, run_game_tic, update_sound};
 #[cfg(feature = "wgpu3d")]
 use render_backend::PostEffect;
 
@@ -145,7 +145,7 @@ pub fn d_doom_loop_sdl2<P>(
         .set_mouse_scale((user_config.mouse_sensitivity, 1));
     input.state.events.set_invert_y(user_config.invert_y);
     let mut voxel_manager = load_voxels(
-        &options,
+        options.voxels.as_deref(),
         &game.wad_data,
         game.game_type.mode,
         game.pic_data.pwad_sprite_overrides(),
@@ -246,7 +246,7 @@ pub fn d_doom_loop_sdl2<P>(
                 if user_config.voxels {
                     if voxel_manager.is_none() {
                         voxel_manager = load_voxels(
-                            &options,
+                            options.voxels.as_deref(),
                             &game.wad_data,
                             game.game_type.mode,
                             game.pic_data.pwad_sprite_overrides(),
